@@ -48,6 +48,7 @@
   .grid4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
   .card { background: linear-gradient(180deg, var(--panel2), var(--panel)); border: 1px solid var(--line); border-radius: 16px; padding: 16px; }
   .card h3 { margin: 0; color: var(--gold2); font-size: 24px; }
+  .status.cand { border-color: #d4af37; color: #f0c95c; }
   .status { display: inline-block; margin-left: 8px; font-family: "Segoe UI", sans-serif; font-size: 12px; letter-spacing: .08em; border: 1px solid #22c55e; color: #22c55e; border-radius: 999px; padding: 2px 8px; vertical-align: middle; }
   .metric { background: rgba(11,15,42,.55); border: 1px solid rgba(212,175,55,.16); border-radius: 12px; padding: 10px 12px; }
   .metric .lbl { color: var(--muted); font-size: 12px; }
@@ -97,6 +98,7 @@
 
   #coinalyze .grid4 { grid-template-columns: 1fr 1fr; }
   #coinalyze .metric .val { font-size: 18px; }
+  #deep-dives .grid4 { grid-template-columns: 1fr 1fr; }
 </style>
 </head>
 <body>
@@ -116,6 +118,7 @@
     <nav class="tabs">
       <a href="#positions">Open positions</a>
       <a href="#candidates">Scanner candidates</a>
+      <a href="#deep-dives">Candidate deep-dives</a>
       <a href="#correlation">Correlation</a>
       <a href="#ortex">ORTEX estimates</a>
       <a href="#finviz">Finviz Elite pre-screen</a>
@@ -311,6 +314,89 @@
   </section>
 
   
+  
+  <section id="deep-dives">
+    <h2>Candidate deep-dives</h2>
+    <p class="lead">SOFI and SMCI are scanner candidates, not open positions. Quotes are Webull snapshots from Dec 28, 2026, about 3:36 PM CT. Short-interest figures are ORTEX estimates, 1:33 PM CT Dec 28.</p>
+    <div class="grid2">
+      <article class="card pulse">
+        <h3>SOFI <span class="arr down">↓</span> <span class="status cand">CANDIDATE DEEP-DIVE</span></h3>
+        <p class="lead">Jan 8, 2027 $13.00 long straddle · not an open position · underlying $13.15 (−1.57% today)</p>
+        <div class="grid4">
+          <div class="metric"><div class="lbl">Strike / expiration</div><div class="val">$13.00 · Jan 8</div></div>
+          <div class="metric"><div class="lbl">Scanner entry</div><div class="val">$0.80 · $80.00</div></div>
+          <div class="metric"><div class="lbl">Live mid</div><div class="val">$0.795 · $79.50</div></div>
+          <div class="metric"><div class="lbl">Take-profit / stop</div><div class="val gold">$1.16 / $0.54</div></div>
+          <div class="metric"><div class="lbl">Breakevens</div><div class="val">$12.20 / $13.80</div></div>
+          <div class="metric"><div class="lbl">Move needed</div><div class="val">±6.15% of strike</div></div>
+          <div class="metric"><div class="lbl">Theta / day</div><div class="val">−$3.49</div></div>
+          <div class="metric"><div class="lbl">DTE countdown</div><div class="val" data-countdown="2027-01-08T15:00:00-06:00">—</div></div>
+        </div>
+        <p class="note">Breakevens use the scanner entry of $0.80. From spot $13.15, the lower breakeven is 7.22% below and the upper breakeven is 4.94% above. Live mid is the call mid $0.485 plus the put mid $0.310. Call bid/ask $0.47 / $0.50 · put bid/ask $0.30 / $0.32. Expiration countdown runs to Fri Jan 8, 2027, 3:00 PM CT.</p>
+        <div class="grid4">
+          <div class="metric"><div class="lbl">IV now</div><div class="val">42.09%</div></div>
+          <div class="metric"><div class="lbl">IV rank</div><div class="val">IV rank n/a</div></div>
+          <div class="metric"><div class="lbl">20-day realized vol</div><div class="val">43.55%</div></div>
+          <div class="metric"><div class="lbl">IV vs 20-day RV</div><div class="val">IV 1.46 pts below RV</div></div>
+        </div>
+        <p class="note">IV is the Webull implied volatility on the Jan 8 $13 call and put at about 3:36 PM CT. IV rank is n/a because Webull option bars do not include an implied-volatility history. 20-day realized vol is the annualized sample standard deviation of 20 daily log returns from Webull closes, Nov 30 through Dec 28, 2026. An earlier scan read was IV 42% vs RV 50%; that RV is closer to a 30-day window than this 20-day calculation.</p>
+        <p class="note"><strong>Catalyst status:</strong> No confirmed catalyst before expiry. Macro events inside the window: FOMC minutes Wed Dec 30, 2026, 1:00 PM CT, and jobless claims Thu Dec 31, 2026, 7:30 AM CT.</p>
+        <div class="grid4">
+          <div class="metric"><div class="lbl">Live SI % free float</div><div class="val">14.94%</div></div>
+          <div class="metric"><div class="lbl">Shares short</div><div class="val">190.84M</div></div>
+          <div class="metric"><div class="lbl">Days to cover</div><div class="val">3.76</div></div>
+          <div class="metric"><div class="lbl">Live CTB avg</div><div class="val">0.34%</div></div>
+          <div class="metric"><div class="lbl">CTB min / max</div><div class="val">0.26% / 0.74%</div></div>
+          <div class="metric"><div class="lbl">Availability</div><div class="val">128.88%</div></div>
+          <div class="metric"><div class="lbl">Short Score</div><div class="val">67.05</div></div>
+          <div class="metric"><div class="lbl">Free float on loan</div><div class="val">16.31%</div></div>
+        </div>
+        <p class="note">ORTEX estimates, 1:33 PM CT Dec 28. Intraday borrow flow −1.12M. These are ORTEX estimates.</p>
+        <svg class="svgbox" viewBox="0 0 560 190" role="img" aria-label="SOFI 30 trading day closes"><path d="M46.0 26.1 L63.2 46.9 L80.5 67.8 L97.7 74.0 L115.0 95.2 L132.2 133.6 L149.4 111.3 L166.7 119.7 L183.9 112.1 L201.2 101.1 L218.4 97.0 L235.7 83.5 L252.9 86.1 L270.1 97.0 L287.4 116.8 L304.6 126.0 L321.9 111.7 L339.1 102.5 L356.3 127.4 L373.6 124.1 L390.8 134.7 L408.1 149.7 L425.3 151.9 L442.6 128.9 L459.8 109.9 L477.0 112.4 L494.3 115.3 L511.5 103.5 L528.8 101.4 L546.0 109.1" fill="none" stroke="#f0c95c" stroke-width="2.2" /><line x1="46" x2="546" y1="114.6" y2="114.6" stroke="#93c5fd" stroke-dasharray="4 4" /><text x="546" y="110.6" fill="#93c5fd" font-size="11" text-anchor="end">strike 13.00</text><text x="46" y="182" fill="#b7b3c9" font-size="11">2026-11-13</text><text x="546" y="182" fill="#b7b3c9" font-size="11" text-anchor="end">2026-12-28</text><text x="4" y="113.1" fill="#b7b3c9" font-size="11">13.15</text></svg>
+        <p class="note">SOFI daily closes, 30 trading days, Nov 13 to Dec 28, 2026, Webull. 30-day change −14.72%. Trend arrow is the scanner 7-day price trend.</p>
+        <button class="stage-btn" type="button" data-stage="Hal, stage SOFI Jan 8 $13.00 straddle, 1 lot, limit $0.80, TP $1.16, SL $0.54">Stage</button>
+      </article>
+
+      <article class="card pulse">
+        <h3>SMCI <span class="arr down">↓</span> <span class="status cand">CANDIDATE DEEP-DIVE</span></h3>
+        <p class="lead">Dec 31, 2026 $27.00 long straddle · not an open position · underlying $26.73 (−3.43% today)</p>
+        <div class="grid4">
+          <div class="metric"><div class="lbl">Strike / expiration</div><div class="val">$27.00 · Dec 31</div></div>
+          <div class="metric"><div class="lbl">Scanner entry</div><div class="val">$1.34 · $134.00</div></div>
+          <div class="metric"><div class="lbl">Live mid</div><div class="val">$1.325 · $132.50</div></div>
+          <div class="metric"><div class="lbl">Take-profit / stop</div><div class="val gold">$1.94 / $0.91</div></div>
+          <div class="metric"><div class="lbl">Breakevens</div><div class="val">$25.66 / $28.34</div></div>
+          <div class="metric"><div class="lbl">Move needed</div><div class="val">±4.96% of strike</div></div>
+          <div class="metric"><div class="lbl">Theta / day</div><div class="val">−$23.64</div></div>
+          <div class="metric"><div class="lbl">DTE countdown</div><div class="val" data-countdown="2026-12-31T15:00:00-06:00">—</div></div>
+        </div>
+        <p class="note">Breakevens use the scanner entry of $1.34. From spot $26.73, the lower breakeven is 4.00% below and the upper breakeven is 6.02% above. Live mid is the call mid $0.540 plus the put mid $0.785. Call bid/ask $0.52 / $0.56 · put bid/ask $0.77 / $0.80. Expiration countdown runs to Thu Dec 31, 2026, 3:00 PM CT.</p>
+        <div class="grid4">
+          <div class="metric"><div class="lbl">IV now</div><div class="val">67.20%</div></div>
+          <div class="metric"><div class="lbl">IV rank</div><div class="val">IV rank n/a</div></div>
+          <div class="metric"><div class="lbl">20-day realized vol</div><div class="val">78.18%</div></div>
+          <div class="metric"><div class="lbl">IV vs 20-day RV</div><div class="val">IV 10.98 pts below RV</div></div>
+        </div>
+        <p class="note">IV is the Webull implied volatility on the Dec 31 $27 call and put at about 3:36 PM CT. IV rank is n/a because Webull option bars do not include an implied-volatility history. 20-day realized vol is the annualized sample standard deviation of 20 daily log returns from Webull closes, Nov 30 through Dec 28, 2026. An earlier scan read was IV 66% vs RV 88%; that RV is closer to a 30-day window than this 20-day calculation.</p>
+        <p class="note"><strong>Catalyst status:</strong> No confirmed catalyst before expiry. Macro events inside the window: FOMC minutes Wed Dec 30, 2026, 1:00 PM CT, and jobless claims Thu Dec 31, 2026, 7:30 AM CT.</p>
+        <div class="grid4">
+          <div class="metric"><div class="lbl">Live SI % free float</div><div class="val">15.43%</div></div>
+          <div class="metric"><div class="lbl">Shares short</div><div class="val">89.25M</div></div>
+          <div class="metric"><div class="lbl">Days to cover</div><div class="val">2.42</div></div>
+          <div class="metric"><div class="lbl">Live CTB avg</div><div class="val">0.14%</div></div>
+          <div class="metric"><div class="lbl">CTB min / max</div><div class="val">−0.14% / 0.68%</div></div>
+          <div class="metric"><div class="lbl">Availability</div><div class="val">160.03%</div></div>
+          <div class="metric"><div class="lbl">Short Score</div><div class="val">63.79</div></div>
+          <div class="metric"><div class="lbl">Free float on loan</div><div class="val">23.52%</div></div>
+        </div>
+        <p class="note">ORTEX estimates, 1:33 PM CT Dec 28. Intraday borrow flow −705.1K. These are ORTEX estimates.</p>
+        <svg class="svgbox" viewBox="0 0 560 190" role="img" aria-label="SMCI 30 trading day closes"><path d="M46.0 41.6 L63.2 76.8 L80.5 93.7 L97.7 89.3 L115.0 99.4 L132.2 141.2 L149.4 86.2 L166.7 122.7 L183.9 109.5 L201.2 100.9 L218.4 100.6 L235.7 65.3 L252.9 66.2 L270.1 59.5 L287.4 86.2 L304.6 113.9 L321.9 128.1 L339.1 98.8 L356.3 127.5 L373.6 142.6 L390.8 149.8 L408.1 151.9 L425.3 114.7 L442.6 68.9 L459.8 57.0 L477.0 49.6 L494.3 58.5 L511.5 31.4 L528.8 26.1 L546.0 44.2" fill="none" stroke="#f0c95c" stroke-width="2.2" /><line x1="46" x2="546" y1="39.1" y2="39.1" stroke="#93c5fd" stroke-dasharray="4 4" /><text x="546" y="35.1" fill="#93c5fd" font-size="11" text-anchor="end">strike 27.00</text><text x="46" y="182" fill="#b7b3c9" font-size="11">2026-11-13</text><text x="546" y="182" fill="#b7b3c9" font-size="11" text-anchor="end">2026-12-28</text><text x="4" y="48.2" fill="#b7b3c9" font-size="11">26.73</text></svg>
+        <p class="note">SMCI daily closes, 30 trading days, Nov 13 to Dec 28, 2026, Webull. 30-day change −0.50%. Trend arrow is the scanner 7-day price trend.</p>
+        <button class="stage-btn" type="button" data-stage="Hal, stage SMCI Dec 31 $27.00 straddle, 1 lot, limit $1.34, TP $1.94, SL $0.91">Stage</button>
+      </article>
+    </div>
+  </section>
+
   <section id="correlation">
     <h2>SLV vs IBIT correlation</h2>
     <p class="lead">Rolling correlation of daily close-to-close returns. Source: Webull daily bars through Dec 24, 2026, plus the Dec 28, 2026 Webull session price after the close (SLV $37.72, IBIT $27.52). Dec 25 was a market holiday. Pulled Dec 28, 2026, about 3:30 PM CT.</p>

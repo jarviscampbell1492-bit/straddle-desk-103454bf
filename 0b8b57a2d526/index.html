@@ -1,0 +1,465 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="googlebot" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0b0f2a">
+<title>Straddle Desk</title>
+<style>
+  :root {
+    --bg: #0b0f2a; --panel: #11173b; --panel2: #161d48;
+    --line: rgba(212,175,55,.28); --gold: #d4af37; --gold2: #f0c95c;
+    --ink: #f4efe2; --muted: #b7b3c9; --up: #22c55e; --down: #ef4444; --flat: #eab308; --pulse: #a855f7;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: var(--bg); color: var(--ink); }
+  body {
+    font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    background:
+      radial-gradient(1200px 500px at 10% -10%, rgba(212,175,55,.10), transparent 55%),
+      radial-gradient(900px 420px at 100% 0%, rgba(88,80,180,.18), transparent 50%),
+      var(--bg);
+    min-height: 100vh;
+  }
+  h1, h2, h3 { font-family: "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif; }
+  .wrap { max-width: 1280px; margin: 0 auto; padding: 28px 18px 60px; }
+  header.hero {
+    border: 1px solid var(--line);
+    background: linear-gradient(180deg, rgba(22,29,72,.95), rgba(17,23,59,.92));
+    border-radius: 18px; padding: 26px 26px 20px;
+    box-shadow: 0 18px 50px rgba(0,0,0,.35);
+  }
+  .kicker { letter-spacing: .22em; text-transform: uppercase; color: var(--gold2); font-size: 12px; }
+  h1 { margin: 6px 0 4px; font-size: 42px; color: var(--gold2); font-weight: 600; }
+  .sub { color: var(--muted); margin: 0; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+  .chip { border: 1px solid var(--line); background: rgba(11,15,42,.65); color: var(--gold2); border-radius: 999px; padding: 6px 12px; font-size: 13px; }
+  nav.tabs { display: flex; gap: 8px; flex-wrap: wrap; margin: 18px 0 8px; }
+  nav.tabs a { color: var(--ink); text-decoration: none; border: 1px solid var(--line); padding: 7px 12px; border-radius: 999px; font-size: 13px; background: rgba(17,23,59,.8); }
+  nav.tabs a:hover { border-color: var(--gold); color: var(--gold2); }
+  section { margin-top: 22px; }
+  h2 { color: var(--gold2); font-size: 28px; margin: 0 0 6px; }
+  .lead { color: var(--muted); margin: 0 0 14px; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .grid4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+  .card { background: linear-gradient(180deg, var(--panel2), var(--panel)); border: 1px solid var(--line); border-radius: 16px; padding: 16px; }
+  .card h3 { margin: 0; color: var(--gold2); font-size: 24px; }
+  .status { display: inline-block; margin-left: 8px; font-family: "Segoe UI", sans-serif; font-size: 12px; letter-spacing: .08em; border: 1px solid #22c55e; color: #22c55e; border-radius: 999px; padding: 2px 8px; vertical-align: middle; }
+  .metric { background: rgba(11,15,42,.55); border: 1px solid rgba(212,175,55,.16); border-radius: 12px; padding: 10px 12px; }
+  .metric .lbl { color: var(--muted); font-size: 12px; }
+  .metric .val { font-size: 20px; margin-top: 2px; font-variant-numeric: tabular-nums; }
+  .pos { color: var(--up); } .neg { color: var(--down); } .gold { color: var(--gold2); }
+  table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+  th, td { padding: 8px 8px; border-bottom: 1px solid rgba(212,175,55,.14); text-align: left; vertical-align: top; }
+  th { color: var(--gold); font-weight: 600; cursor: pointer; white-space: nowrap; user-select: none; }
+  td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+  .tk { font-weight: 700; color: var(--gold2); }
+  .co { color: var(--muted); }
+  .arr { font-weight: 800; font-size: 16px; }
+  .arr.up { color: #22c55e; } .arr.down { color: #ef4444; } .arr.flat { color: #eab308; }
+  tr.pulse { animation: pulseRow 1.6s ease-in-out infinite; }
+  @keyframes pulseRow {
+    0%, 100% { background: rgba(168,85,247,.10); box-shadow: inset 3px 0 0 #a855f7; }
+    50% { background: rgba(168,85,247,.38); box-shadow: inset 3px 0 0 #a855f7; }
+  }
+  .tablewrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 14px; background: var(--panel); }
+  .controls { display: flex; gap: 8px; flex-wrap: wrap; margin: 0 0 10px; align-items: center; }
+  input, select, button { background: #0b0f2a; color: var(--ink); border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px; font: inherit; }
+  button { cursor: pointer; color: var(--gold2); }
+  button.active { background: rgba(212,175,55,.16); border-color: var(--gold); }
+  .note { color: var(--muted); font-size: 12.5px; margin-top: 8px; }
+  .svgbox { width: 100%; height: auto; display: block; background: rgba(11,15,42,.45); border-radius: 12px; margin-top: 10px; }
+  .legend { display: flex; gap: 14px; flex-wrap: wrap; color: var(--muted); font-size: 12px; margin-top: 6px; }
+  .sw { display: inline-block; width: 18px; height: 3px; vertical-align: middle; margin-right: 5px; }
+  footer { margin-top: 28px; color: var(--muted); font-size: 12px; border-top: 1px solid var(--line); padding-top: 12px; }
+  @media (max-width: 900px) { .grid2, .grid4 { grid-template-columns: 1fr; } h1 { font-size: 32px; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <div class="kicker">Options desk · snapshot Dec 28, 2026 · 2:12 PM CT</div>
+    <h1>Straddle Desk</h1>
+    <p class="sub">Open long straddles in the $300 Straddle Sleeve, plus the Catalyst &amp; Low-IV Straddle Scanner. Marks, Greeks, and underlying prices are broker quotes from this snapshot. Short-interest figures in the ORTEX panel are ORTEX estimates.</p>
+    <div class="chips">
+      <span class="chip">$300 Straddle Sleeve</span>
+      <span class="chip">Deployed $245.00</span>
+      <span class="chip">Remaining $55.00</span>
+      <span class="chip">Sleeve mark $244.00</span>
+      <span class="chip">Sleeve P&amp;L −$1.00</span>
+      <span class="chip">2 open straddles · both filled</span>
+    </div>
+    <nav class="tabs">
+      <a href="#positions">Open positions</a>
+      <a href="#candidates">Scanner candidates</a>
+      <a href="#ortex">ORTEX estimates</a>
+      <a href="#finviz">Finviz Elite pre-screen</a>
+      <a href="#coinalyze">Coinalyze crypto derivatives</a>
+    </nav>
+  </header>
+
+  <section id="positions">
+    <h2>Open straddle positions</h2>
+    <p class="lead">Both contracts are filled and open. Price-trend arrows are the underlying’s session change.</p>
+    <div class="grid2">
+      <article class="card">
+        <h3>SLV <span class="arr down">↓</span> <span class="status">OPEN / FILLED</span></h3>
+        <p class="lead">1× Dec 31, 2026 $37.50 long straddle · 3 DTE · underlying $37.72 (−1.51% today)</p>
+        <div class="grid4">
+          <div class="metric"><div class="lbl">Entry</div><div class="val">$1.28</div></div>
+          <div class="metric"><div class="lbl">Live mark</div><div class="val">$1.26</div></div>
+          <div class="metric"><div class="lbl">Unrealized P&amp;L</div><div class="val neg">−$2.00 · −1.56%</div></div>
+          <div class="metric"><div class="lbl">Market value</div><div class="val">$126.00</div></div>
+          <div class="metric"><div class="lbl">Take-profit</div><div class="val gold">$1.86 GTC resting</div></div>
+          <div class="metric"><div class="lbl">Stop-loss</div><div class="val">$0.87 monitored</div></div>
+          <div class="metric"><div class="lbl">Breakevens</div><div class="val">$36.22 / $38.78</div></div>
+          <div class="metric"><div class="lbl">Theta / day</div><div class="val">−$22.06</div></div>
+        </div>
+        <p class="note">Legs: call cost $0.76, mark $0.75 · put cost $0.52, mark $0.51. Call bid/ask $0.74 / $0.77 · put bid/ask $0.50 / $0.52. IV 45.39%. Net delta +0.14. Time stop Thu Dec 31, 1:30 PM CT. Cost $128.00.</p>
+        <div id="pay-slv"></div>
+        <div class="legend"><span><i class="sw" style="background:#f0c95c"></i>Expiration P&amp;L</span><span><i class="sw" style="background:#d4af37"></i>Breakevens</span><span><i class="sw" style="background:#93c5fd"></i>Spot</span></div>
+      </article>
+
+      <article class="card">
+        <h3>IBIT <span class="arr down">↓</span> <span class="status">OPEN / FILLED</span></h3>
+        <p class="lead">1× Dec 31, 2026 $27.50 long straddle · 3 DTE · underlying $27.52 (−2.05% today)</p>
+        <div class="grid4">
+          <div class="metric"><div class="lbl">Entry</div><div class="val">$1.17</div></div>
+          <div class="metric"><div class="lbl">Live mark</div><div class="val">$1.18</div></div>
+          <div class="metric"><div class="lbl">Unrealized P&amp;L</div><div class="val pos">+$1.00 · +0.85%</div></div>
+          <div class="metric"><div class="lbl">Market value</div><div class="val">$118.00</div></div>
+          <div class="metric"><div class="lbl">Take-profit</div><div class="val gold">$1.69 planned</div></div>
+          <div class="metric"><div class="lbl">Stop-loss</div><div class="val">$0.79 monitored</div></div>
+          <div class="metric"><div class="lbl">Breakevens</div><div class="val">$26.33 / $28.67</div></div>
+          <div class="metric"><div class="lbl">Theta / day</div><div class="val">−$21.02</div></div>
+        </div>
+        <p class="note">Filled at $1.17 ($0.61 call + $0.56 put). Position legs now marked call $0.615 and put $0.565. Latest call bid/ask $0.60 / $0.62 · put bid/ask $0.56 / $0.58, straddle quote $1.16 bid / $1.20 ask. IV 58.21%. Net delta +0.04. The $1.69 take-profit is the plan level; the only resting straddle exit on the sleeve is the SLV $1.86 GTC. Cost $117.00.</p>
+        <div id="pay-ibit"></div>
+        <div class="legend"><span><i class="sw" style="background:#f0c95c"></i>Expiration P&amp;L</span><span><i class="sw" style="background:#d4af37"></i>Breakevens</span><span><i class="sw" style="background:#93c5fd"></i>Spot</span></div>
+      </article>
+    </div>
+  </section>
+
+  <section id="candidates">
+    <h2>Catalyst &amp; Low-IV Straddle Candidates</h2>
+    <p class="lead">Ranked Dec 28, 2026 scanner list. Each structure is under the $300 sleeve cap on its own. After the two open fills, $55.00 remains, so a new full straddle does not fit the remaining sleeve without a close. Arrows are the scanner’s 7-day price trend. Click a column heading to sort.</p>
+    <div class="controls">
+      <input id="cand-q" type="search" placeholder="Filter ticker or catalyst" aria-label="Filter candidates">
+      <select id="cand-trend" aria-label="Filter by trend">
+        <option value="all">All trends</option>
+        <option value="up">Up ↑</option>
+        <option value="down">Down ↓</option>
+        <option value="flat">Sideways →</option>
+      </select>
+    </div>
+    <div class="tablewrap">
+      <table id="cand-table">
+        <thead>
+          <tr>
+            <th data-k="rank">Rank</th>
+            <th data-k="ticker">Ticker</th>
+            <th>Trend</th>
+            <th data-k="structure">Structure</th>
+            <th data-k="entry" class="num">Entry / mid</th>
+            <th data-k="debit" class="num">Debit</th>
+            <th data-k="tp" class="num">Take-profit</th>
+            <th data-k="sl" class="num">Stop-loss</th>
+            <th>Breakevens</th>
+            <th data-k="live" class="num">Live straddle mid</th>
+            <th data-k="theta" class="num">Theta / day</th>
+            <th data-k="iv" class="num">IV</th>
+            <th data-k="spot" class="num">Underlying</th>
+            <th>Catalyst</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr data-rank="1" data-ticker="IBIT" data-trend="down" data-structure="Dec 31 $27.50" data-entry="1.17" data-debit="117" data-tp="1.69" data-sl="0.79" data-live="1.18" data-theta="-21.01" data-iv="58.21" data-spot="27.52" data-text="ibit year-end btc vol compression etf flow">
+            <td>1</td><td class="tk">IBIT</td><td><span class="arr down">↓</span></td><td>Dec 31 $27.50 straddle · filled open</td>
+            <td class="num">$1.17</td><td class="num">$117.00</td><td class="num">$1.69 (+45%)</td><td class="num">$0.79 (−32%)</td>
+            <td>$26.33 / $28.67 (±4.25%)</td><td class="num">$1.18</td><td class="num">−$21.01</td><td class="num">58.21%</td><td class="num">$27.52</td>
+            <td>Year-end BTC vol compression &amp; ETF flow</td>
+          </tr>
+          <tr data-rank="2" data-ticker="TLT" data-trend="flat" data-structure="Jan 8 $80.00" data-entry="1.15" data-debit="115" data-tp="1.67" data-sl="0.78" data-live="1.13" data-theta="-5.12" data-iv="9.96" data-spot="79.66" data-text="tlt treasury auction year-end rate-vol early-jan macro">
+            <td>2</td><td class="tk">TLT</td><td><span class="arr flat">→</span></td><td>Jan 8 $80.00 straddle · 11 DTE</td>
+            <td class="num">$1.15</td><td class="num">$115.00</td><td class="num">$1.67</td><td class="num">$0.78</td>
+            <td>$78.85 / $81.15 (±1.44%)</td><td class="num">$1.13</td><td class="num">−$5.12</td><td class="num">9.96%</td><td class="num">$79.66</td>
+            <td>Treasury auction / year-end rate-vol &amp; early-Jan macro</td>
+          </tr>
+          <tr data-rank="3" data-ticker="BAC" data-trend="up" data-structure="Dec 31 $47.00" data-entry="0.805" data-debit="80.50" data-tp="1.17" data-sl="0.55" data-live="0.79" data-theta="-13.23" data-iv="21.99" data-spot="47.19" data-text="bac low-iv financial coil year-end">
+            <td>3</td><td class="tk">BAC</td><td><span class="arr up">↑</span></td><td>Dec 31 $47.00 straddle · 3 DTE</td>
+            <td class="num">$0.805</td><td class="num">$80.50</td><td class="num">$1.17</td><td class="num">$0.55</td>
+            <td>$46.20 / $47.81 (±1.71%)</td><td class="num">$0.79</td><td class="num">−$13.23</td><td class="num">21.99%</td><td class="num">$47.19</td>
+            <td>Low-IV financial coil into year-end</td>
+          </tr>
+          <tr class="pulse" data-rank="4" data-ticker="SOFI" data-trend="down" data-structure="Jan 8 $13.00" data-entry="0.80" data-debit="80" data-tp="1.16" data-sl="0.54" data-live="0.79" data-theta="-3.52" data-iv="42.49" data-spot="13.15" data-text="sofi high-si retail fintech vol compression">
+            <td>4</td><td class="tk">SOFI</td><td><span class="arr down">↓</span></td><td>Jan 8 $13.00 straddle · 11 DTE</td>
+            <td class="num">$0.80</td><td class="num">$80.00</td><td class="num">$1.16</td><td class="num">$0.54</td>
+            <td>$12.20 / $13.80 (±6.15%)</td><td class="num">$0.79</td><td class="num">−$3.52</td><td class="num">42.49%</td><td class="num">$13.15</td>
+            <td>High-SI retail fintech vol compression</td>
+          </tr>
+          <tr data-rank="5" data-ticker="ETHA" data-trend="down" data-structure="Dec 31 $35.00" data-entry="1.595" data-debit="159.50" data-tp="2.31" data-sl="1.08" data-live="1.615" data-theta="-28.31" data-iv="61.69" data-spot="35.10" data-text="etha eth futures funding oi positioning year-end crypto vol">
+            <td>5</td><td class="tk">ETHA</td><td><span class="arr down">↓</span></td><td>Dec 31 $35.00 straddle · 3 DTE</td>
+            <td class="num">$1.595</td><td class="num">$159.50</td><td class="num">$2.31</td><td class="num">$1.08</td>
+            <td>$33.41 / $36.60 (±4.56%)</td><td class="num">$1.615</td><td class="num">−$28.31</td><td class="num">61.69%</td><td class="num">$35.10</td>
+            <td>ETH futures funding/OI positioning &amp; year-end crypto vol</td>
+          </tr>
+          <tr class="pulse" data-rank="6" data-ticker="SMCI" data-trend="down" data-structure="Dec 31 $27.00" data-entry="1.34" data-debit="134" data-tp="1.94" data-sl="0.91" data-live="1.335" data-theta="-23.29" data-iv="67.13" data-spot="26.72" data-text="smci elevated short interest tightening borrow availability">
+            <td>6</td><td class="tk">SMCI</td><td><span class="arr down">↓</span></td><td>Dec 31 $27.00 straddle · 3 DTE</td>
+            <td class="num">$1.34</td><td class="num">$134.00</td><td class="num">$1.94</td><td class="num">$0.91</td>
+            <td>$25.66 / $28.34 (±4.96%)</td><td class="num">$1.335</td><td class="num">−$23.29</td><td class="num">67.13%</td><td class="num">$26.72</td>
+            <td>Elevated short interest &amp; tightening borrow availability</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">Scanner entry, take-profit, stop-loss, and catalyst text are the verified Dec 28 ranked list. Live straddle mid, theta, IV, and underlying are option and stock quotes at this snapshot. Breakevens are strike ± scanner debit. BAC’s scanner 7-day arrow is up; its session change is −0.56%.</p>
+  </section>
+
+  <section id="ortex">
+    <h2>ORTEX estimates</h2>
+    <p class="lead">ORTEX estimates as of Dec 28, 2026, 1:33 PM CT. These are ORTEX estimates, not exchange-reported official short interest.</p>
+    <div class="tablewrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Ticker</th><th>Trend</th>
+            <th class="num">Live SI % free float</th>
+            <th class="num">Shares short</th>
+            <th>Intraday borrow flow</th>
+            <th class="num">Live CTB avg (min–max)</th>
+            <th class="num">Days to cover</th>
+            <th>Availability</th>
+            <th class="num">Short Score</th>
+            <th class="num">Free float on loan</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="pulse">
+            <td class="tk">SOFI</td>
+            <td><span class="arr down">↓</span></td>
+            <td class="num">14.94%</td>
+            <td class="num">190.84M (−0.13%)</td>
+            <td>−1.12M (596.3K borrowed / 1.72M returned)</td>
+            <td class="num">0.34% (0.26%–0.74%)</td>
+            <td class="num">3.76</td>
+            <td>128.88% (267.64M sh)</td>
+            <td class="num">67.05</td>
+            <td class="num">16.31%</td>
+          </tr>
+          <tr class="pulse">
+            <td class="tk">SMCI</td>
+            <td><span class="arr down">↓</span></td>
+            <td class="num">15.43%</td>
+            <td class="num">89.25M (−0.19%)</td>
+            <td>−705.1K (129.1K borrowed / 834.2K returned)</td>
+            <td class="num">0.14% (−0.14%–0.68%)</td>
+            <td class="num">2.42</td>
+            <td>160.03% (from 302.43% 3 months ago)</td>
+            <td class="num">63.79</td>
+            <td class="num">23.52%</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">Every figure in this panel is an ORTEX estimate. Finviz Elite short float is separate: SOFI 15.11%, SMCI 15.16%.</p>
+  </section>
+
+  <section id="finviz">
+    <h2>Finviz Elite pre-screen</h2>
+    <p class="lead">Live Finviz Elite export, Dec 28, 2026. Earnings window: 1 optionable liquid name this week and 14 next week (15 shown). Short float over 10%, optionable, average volume over 1 million, price over $5: 474 matches; top 10 by short float shown. Tight coil: liquid optionable price over $10 with weekly volatility at or under 1.50% and absolute week performance at or under 1.50%: 62 matches; 10 tightest shown. Trend arrows use the session change (sideways if within ±0.25%).</p>
+    <div class="controls">
+      <button class="active" data-filter="all">All shown</button>
+      <button data-filter="Earnings">Earnings</button>
+      <button data-filter="Short float &gt;10%">Short float &gt;10%</button>
+      <button data-filter="Tight coil">Tight coil</button>
+      <input id="fv-q" type="search" placeholder="Filter ticker" aria-label="Filter Finviz rows">
+    </div>
+    <div class="tablewrap">
+      <table id="fv-table">
+        <thead>
+          <tr>
+            <th>Ticker</th><th>Trend</th><th>Company</th><th>Screen</th>
+            <th class="num">Price</th><th class="num">Day change</th><th class="num">Week</th>
+            <th class="num">Short float</th><th class="num">Week volatility</th><th>Earnings date</th>
+          </tr>
+        </thead>
+        <tbody>
+<tr class="pulse" data-bucket="Earnings" data-ticker="AVXL"><td class="tk">AVXL</td><td><span class="arr down" title="Price trend down">↓</span></td><td class="co">Anavex Life Sciences Corp</td><td>Earnings</td><td class="num">0.75</td><td class="num">-1.63%</td><td class="num">20.44%</td><td class="num">12.79%</td><td class="num">16.41%</td><td>12/29/2026 4:30 PM</td></tr>
+<tr class="" data-bucket="Earnings" data-ticker="ANGO"><td class="tk">ANGO</td><td><span class="arr down" title="Price trend down">↓</span></td><td class="co">Angiodynamic Inc</td><td>Earnings</td><td class="num">11.32</td><td class="num">-3.08%</td><td class="num">-2.49%</td><td class="num">4.85%</td><td class="num">4.23%</td><td>1/5/2027 8:30 AM</td></tr>
+<tr class="pulse" data-bucket="Earnings" data-ticker="APLD"><td class="tk">APLD</td><td><span class="arr down" title="Price trend down">↓</span></td><td class="co">Applied Digital Corp</td><td>Earnings</td><td class="num">11.62</td><td class="num">-1.15%</td><td class="num">-5.26%</td><td class="num">26.14%</td><td class="num">8.56%</td><td>1/7/2027 4:30 PM</td></tr>
+<tr class="" data-bucket="Earnings" data-ticker="CAG"><td class="tk">CAG</td><td><span class="arr up" title="Price trend up">↑</span></td><td class="co">Conagra Brands Inc</td><td>Earnings</td><td class="num">13.76</td><td class="num">1.70%</td><td class="num">6.09%</td><td class="num">9.76%</td><td class="num">2.74%</td><td>1/6/2027 8:30 AM</td></tr>
+<tr class="pulse" data-bucket="Earnings" data-ticker="CALM"><td class="tk">CALM</td><td><span class="arr down" title="Price trend down">↓</span></td><td class="co">Cal-Maine Foods Inc</td><td>Earnings</td><td class="num">63.15</td><td class="num">-0.66%</td><td class="num">-2.32%</td><td class="num">13.69%</td><td class="num">2.40%</td><td>1/6/2027 8:30 AM</td></tr>
+<tr class="" data-bucket="Earnings" data-ticker="CMC"><td class="tk">CMC</td><td><span class="arr up" title="Price trend up">↑</span></td><td class="co">Commercial Metals Co</td><td>Earnings</td><td class="num">60.70</td><td class="num">1.34%</td><td class="num">6.62%</td><td class="num">5.15%</td><td class="num">2.74%</td><td>1/7/2027 8:30 AM</td></tr>
+<tr class="" data-bucket="Earnings" data-ticker="JEF"><td class="tk">JEF</td><td><span class="arr flat" title="Price trend sideways">→</span></td><td class="co">Jefferies Financial Group Inc</td><td>Earnings</td><td class="num">41.19</td><td class="num">0.13%</td><td class="num">1.82%</td><td class="num">4.82%</td><td class="num">3.45%</td><td>1/6/2027 4:30 PM</td></tr>
+<tr class="" data-bucket="Earnings" data-ticker="LW"><td class="tk">LW</td><td><span class="arr up" title="Price trend up">↑</span></td><td class="co">Lamb Weston Holdings Inc</td><td>Earnings</td><td class="num">50.75</td><td class="num">1.27%</td><td class="num">-0.98%</td><td class="num">5.71%</td><td class="num">2.43%</td><td>1/7/2027 8:30 AM</td></tr>
+<tr class="" data-bucket="Earnings" data-ticker="MSM"><td class="tk">MSM</td><td><span class="arr up" title="Price trend up">↑</span></td><td class="co">MSC Industrial Direct Co Inc</td><td>Earnings</td><td class="num">120.56</td><td class="num">0.46%</td><td class="num">2.11%</td><td class="num">4.99%</td><td class="num">2.06%</td><td>1/6/2027 8:30 AM</td></tr>
+<tr class="pulse" data-bucket="Earnings" data-ticker="PENG"><td class="tk">PENG</td><td><span class="arr down" title="Price trend down">↓</span></td><td class="co">Penguin Solutions Inc</td><td>Earnings</td><td class="num">38.74</td><td class="num">-2.86%</td><td class="num">-10.78%</td><td class="num">15.37%</td><td class="num">4.82%</td><td>1/5/2027 4:30 PM</td></tr>
+<tr class="" data-bucket="Earnings" data-ticker="RGP"><td class="tk">RGP</td><td><span class="arr down" title="Price trend down">↓</span></td><td class="co">Resources Connection Inc</td><td>Earnings</td><td class="num">2.86</td><td class="num">-0.32%</td><td class="num">36.88%</td><td class="num">2.93%</td><td class="num">8.52%</td><td>1/6/2027 4:30 PM</td></tr>
+<tr class="" data-bucket="Earnings" data-ticker="RPM"><td class="tk">RPM</td><td><span class="arr flat" title="Price trend sideways">→</span></td><td class="co">RPM International Inc</td><td>Earnings</td><td class="num">102.51</td><td class="num">0.17%</td><td class="num">1.92%</td><td class="num">3.24%</td><td class="num">1.31%</td><td>1/5/2027 8:30 AM</td></tr>
+<tr class="pulse" data-bucket="Earnings" data-ticker="SMPL"><td class="tk">SMPL</td><td><span class="arr down" title="Price trend down">↓</span></td><td class="co">Simply Good Foods Co</td><td>Earnings</td><td class="num">13.20</td><td class="num">-2.01%</td><td class="num">4.84%</td><td class="num">10.14%</td><td class="num">4.58%</td><td>1/7/2027 8:30 AM</td></tr>
+<tr class="" data-bucket="Earnings" data-ticker="SNX"><td class="tk">SNX</td><td><span class="arr up" title="Price trend up">↑</span></td><td class="co">TD Synnex Corp</td><td>Earnings</td><td class="num">243.55</td><td class="num">0.71%</td><td class="num">-1.07%</td><td class="num">2.34%</td><td class="num">2.70%</td><td>1/7/2027 8:30 AM</td></tr>
+<tr class="" data-bucket="Earnings" data-ticker="STZ"><td class="tk">STZ</td><td><span class="arr down" title="Price trend down">↓</span></td><td class="co">Constellation Brands Inc</td><td>Earnings</td><td class="num">130.86</td><td class="num">-2.26%</td><td class="num">-4.17%</td><td class="num">6.75%</td><td class="num">2.11%</td><td>1/6/2027 4:30 PM</td></tr>
+<tr class="pulse" data-bucket="Short float &gt;10%" data-ticker="WOLF"><td class="tk">WOLF</td><td><span class="arr flat" title="Price trend sideways">→</span></td><td class="co">Wolfspeed Inc</td><td>Short float &gt;10%</td><td class="num">26.91</td><td class="num">0.06%</td><td class="num">-11.50%</td><td class="num">85.61%</td><td class="num">7.01%</td><td>11/4/2026 4:30 PM</td></tr>
+<tr class="pulse" data-bucket="Short float &gt;10%" data-ticker="EROC"><td class="tk">EROC</td><td><span class="arr down" title="Price trend down">↓</span></td><td class="co">ERock Inc</td><td>Short float &gt;10%</td><td class="num">8.39</td><td class="num">-4.33%</td><td class="num">-1.41%</td><td class="num">56.69%</td><td class="num">8.06%</td><td>11/12/2026 8:30 AM</td></tr>
+<tr class="pulse" data-bucket="Short float &gt;10%" data-ticker="WYFI"><td class="tk">WYFI</td><td><span class="arr down" title="Price trend down">↓</span></td><td class="co">Whitefiber Inc</td><td>Short float &gt;10%</td><td class="num">7.68</td><td class="num">-5.71%</td><td class="num">-29.20%</td><td class="num">55.61%</td><td class="num">13.36%</td><td>11/10/2026 8:30 AM</td></tr>
+<tr class="" data-bucket="Short float &gt;10%" data-ticker="GRPN"><td class="tk">GRPN</td><td><span class="arr up" title="Price trend up">↑</span></td><td class="co">Groupon Inc</td><td>Short float &gt;10%</td><td class="num">13.78</td><td class="num">1.02%</td><td class="num">5.11%</td><td class="num">48.67%</td><td class="num">5.81%</td><td>11/9/2026 4:30 PM</td></tr>
+<tr class="pulse" data-bucket="Short float &gt;10%" data-ticker="RH"><td class="tk">RH</td><td><span class="arr down" title="Price trend down">↓</span></td><td class="co">RH</td><td>Short float &gt;10%</td><td class="num">54.82</td><td class="num">-3.64%</td><td class="num">-10.01%</td><td class="num">44.80%</td><td class="num">4.90%</td><td>12/10/2026 4:30 PM</td></tr>
+<tr class="" data-bucket="Short float &gt;10%" data-ticker="AESI"><td class="tk">AESI</td><td><span class="arr up" title="Price trend up">↑</span></td><td class="co">Atlas Energy Solutions Inc</td><td>Short float &gt;10%</td><td class="num">6.22</td><td class="num">2.22%</td><td class="num">2.05%</td><td class="num">41.45%</td><td class="num">6.87%</td><td>11/2/2026 4:30 PM</td></tr>
+<tr class="pulse" data-bucket="Short float &gt;10%" data-ticker="CRK"><td class="tk">CRK</td><td><span class="arr down" title="Price trend down">↓</span></td><td class="co">Comstock Resources Inc</td><td>Short float &gt;10%</td><td class="num">10.24</td><td class="num">-4.75%</td><td class="num">-3.94%</td><td class="num">41.13%</td><td class="num">3.72%</td><td>11/4/2026 4:30 PM</td></tr>
+<tr class="" data-bucket="Short float &gt;10%" data-ticker="USAR"><td class="tk">USAR</td><td><span class="arr up" title="Price trend up">↑</span></td><td class="co">USA Rare Earth Inc</td><td>Short float &gt;10%</td><td class="num">6.89</td><td class="num">13.07%</td><td class="num">35.39%</td><td class="num">40.99%</td><td class="num">14.25%</td><td>11/9/2026 4:30 PM</td></tr>
+<tr class="" data-bucket="Short float &gt;10%" data-ticker="WHR"><td class="tk">WHR</td><td><span class="arr up" title="Price trend up">↑</span></td><td class="co">Whirlpool Corp</td><td>Short float &gt;10%</td><td class="num">22.42</td><td class="num">6.03%</td><td class="num">1.10%</td><td class="num">40.34%</td><td class="num">4.37%</td><td>10/26/2026 4:30 PM</td></tr>
+<tr class="" data-bucket="Short float &gt;10%" data-ticker="GLUE"><td class="tk">GLUE</td><td><span class="arr up" title="Price trend up">↑</span></td><td class="co">Monte Rosa Therapeutics Inc</td><td>Short float &gt;10%</td><td class="num">9.31</td><td class="num">0.32%</td><td class="num">-7.82%</td><td class="num">40.08%</td><td class="num">6.18%</td><td>11/5/2026 8:30 AM</td></tr>
+<tr class="" data-bucket="Tight coil" data-ticker="ARX"><td class="tk">ARX</td><td><span class="arr flat" title="Price trend sideways">→</span></td><td class="co">Accelerant Holdings</td><td>Tight coil</td><td class="num">20.07</td><td class="num">0.02%</td><td class="num">0.07%</td><td class="num">4.06%</td><td class="num">0.13%</td><td>11/12/2026 8:30 AM</td></tr>
+<tr class="" data-bucket="Tight coil" data-ticker="SLN"><td class="tk">SLN</td><td><span class="arr flat" title="Price trend sideways">→</span></td><td class="co">Silence Therapeutics Plc ADR</td><td>Tight coil</td><td class="num">19.92</td><td class="num">-0.03%</td><td class="num">0.23%</td><td class="num">4.79%</td><td class="num">0.20%</td><td>11/12/2026 8:30 AM</td></tr>
+<tr class="" data-bucket="Tight coil" data-ticker="BWIN"><td class="tk">BWIN</td><td><span class="arr flat" title="Price trend sideways">→</span></td><td class="co">Baldwin Insurance Group Inc</td><td>Tight coil</td><td class="num">32.29</td><td class="num">0.02%</td><td class="num">0.20%</td><td class="num">4.79%</td><td class="num">0.21%</td><td>11/9/2026 4:30 PM</td></tr>
+<tr class="" data-bucket="Tight coil" data-ticker="OPCH"><td class="tk">OPCH</td><td><span class="arr flat" title="Price trend sideways">→</span></td><td class="co">Option Care Health Inc</td><td>Tight coil</td><td class="num">31.51</td><td class="num">-0.05%</td><td class="num">0.17%</td><td class="num">3.14%</td><td class="num">0.27%</td><td>11/4/2026 8:30 AM</td></tr>
+<tr class="" data-bucket="Tight coil" data-ticker="INSM"><td class="tk">INSM</td><td><span class="arr flat" title="Price trend sideways">→</span></td><td class="co">Insmed Inc</td><td>Tight coil</td><td class="num">170.24</td><td class="num">0.23%</td><td class="num">-0.10%</td><td class="num">4.32%</td><td class="num">0.29%</td><td>10/29/2026 8:30 AM</td></tr>
+<tr class="pulse" data-bucket="Tight coil" data-ticker="BRZE"><td class="tk">BRZE</td><td><span class="arr flat" title="Price trend sideways">→</span></td><td class="co">Braze Inc</td><td>Tight coil</td><td class="num">46.67</td><td class="num">-0.05%</td><td class="num">0.03%</td><td class="num">14.45%</td><td class="num">0.31%</td><td>12/8/2026 4:30 PM</td></tr>
+<tr class="" data-bucket="Tight coil" data-ticker="LIND"><td class="tk">LIND</td><td><span class="arr flat" title="Price trend sideways">→</span></td><td class="co">Lindblad Expeditions Holdings Inc</td><td>Tight coil</td><td class="num">40.34</td><td class="num">-0.07%</td><td class="num">-0.12%</td><td class="num">6.66%</td><td class="num">0.31%</td><td>11/3/2026 8:30 AM</td></tr>
+<tr class="" data-bucket="Tight coil" data-ticker="VRNS"><td class="tk">VRNS</td><td><span class="arr flat" title="Price trend sideways">→</span></td><td class="co">Varonis Systems Inc</td><td>Tight coil</td><td class="num">49.73</td><td class="num">0.00%</td><td class="num">-0.10%</td><td class="num">8.54%</td><td class="num">0.33%</td><td>11/3/2026 4:30 PM</td></tr>
+<tr class="" data-bucket="Tight coil" data-ticker="BILL"><td class="tk">BILL</td><td><span class="arr flat" title="Price trend sideways">→</span></td><td class="co">BILL Holdings Inc</td><td>Tight coil</td><td class="num">61.74</td><td class="num">0.04%</td><td class="num">0.30%</td><td class="num">7.01%</td><td class="num">0.33%</td><td>11/5/2026 4:30 PM</td></tr>
+<tr class="" data-bucket="Tight coil" data-ticker="PTC"><td class="tk">PTC</td><td><span class="arr flat" title="Price trend sideways">→</span></td><td class="co">PTC Inc</td><td>Tight coil</td><td class="num">196.73</td><td class="num">-0.11%</td><td class="num">0.42%</td><td class="num">3.14%</td><td class="num">0.36%</td><td>11/4/2026 4:30 PM</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">AVXL is the only this-week earnings hit and trades at $0.75, below the $5 price floor used on the short-float screen.</p>
+  </section>
+
+  <section id="coinalyze">
+    <h2>Coinalyze crypto derivatives</h2>
+    <p class="lead">Binance USDT perpetual snapshot, updated Dec 28, 2026, 2:10 PM CT. Overlay for IBIT and ETHA. Open-interest change compares the 2:00 PM CT hourly close with the close 24 hours earlier.</p>
+    <div class="grid2">
+      <article class="card">
+        <h3>BTC <span class="arr down">↓</span></h3>
+        <p class="lead">Overlay for IBIT · IBIT $27.52 (−2.05% today) <span class="arr down">↓</span></p>
+        <div class="grid4">
+          <div class="metric"><div class="lbl">Open interest</div><div class="val">$5.726B</div></div>
+          <div class="metric"><div class="lbl">OI 24h change</div><div class="val neg">−3.20%</div></div>
+          <div class="metric"><div class="lbl">Funding rate</div><div class="val">0.003993%</div></div>
+          <div class="metric"><div class="lbl">24h liquidations</div><div class="val">$37.05M</div></div>
+        </div>
+        <p class="note">24h liquidations: longs $27.33M · shorts $9.72M. Funding is the Coinalyze current funding-rate print.</p>
+      </article>
+      <article class="card">
+        <h3>ETH <span class="arr down">↓</span></h3>
+        <p class="lead">Overlay for ETHA · ETHA $35.10 (−1.28% today) <span class="arr down">↓</span></p>
+        <div class="grid4">
+          <div class="metric"><div class="lbl">Open interest</div><div class="val">$4.319B</div></div>
+          <div class="metric"><div class="lbl">OI 24h change</div><div class="val neg">−3.48%</div></div>
+          <div class="metric"><div class="lbl">Funding rate</div><div class="val">0.002764%</div></div>
+          <div class="metric"><div class="lbl">24h liquidations</div><div class="val">$23.43M</div></div>
+        </div>
+        <p class="note">24h liquidations: longs $18.64M · shorts $4.79M. Open interest is lower over 24 hours on both BTC and ETH, and long liquidations are larger than short liquidations.</p>
+      </article>
+    </div>
+  </section>
+
+  <footer>
+    Snapshot Dec 28, 2026, about 2:12 PM CT. Position marks and unrealized P&amp;L are broker position marks. ORTEX figures are ORTEX estimates. This page is a static snapshot, not a live feed. Not investment advice.
+  </footer>
+</div>
+<script>
+(function () {
+  function payoff(el, cfg) {
+    var w = 560, h = 250, padL = 46, padR = 16, padT = 18, padB = 32;
+    var lo = cfg.strike * 0.86, hi = cfg.strike * 1.14;
+    var xs = [], i;
+    for (i = 0; i <= 80; i++) xs.push(lo + (hi - lo) * i / 80);
+    function pnl(s) {
+      return (Math.max(cfg.strike - s, 0) + Math.max(s - cfg.strike, 0) - cfg.debit) * 100;
+    }
+    var ys = xs.map(pnl);
+    var ymin = Math.min.apply(null, ys);
+    var ymax = Math.max.apply(null, ys);
+    var span = ymax - ymin || 1;
+    ymin -= span * 0.08; ymax += span * 0.08;
+    function X(s) { return padL + (s - lo) / (hi - lo) * (w - padL - padR); }
+    function Y(v) { return padT + (ymax - v) / (ymax - ymin) * (h - padT - padB); }
+    var d = xs.map(function (s, idx) { return (idx ? "L" : "M") + X(s).toFixed(1) + " " + Y(ys[idx]).toFixed(1); }).join(" ");
+    var zero = Y(0);
+    var svg = '<svg class="svgbox" viewBox="0 0 ' + w + ' ' + h + '" role="img" aria-label="' + cfg.name + ' expiration payoff">';
+    svg += '<line x1="' + padL + '" x2="' + (w - padR) + '" y1="' + zero.toFixed(1) + '" y2="' + zero.toFixed(1) + '" stroke="rgba(244,239,226,.35)" />';
+    svg += '<path d="' + d + '" fill="none" stroke="#f0c95c" stroke-width="2.4" />';
+    [cfg.beLo, cfg.beHi].forEach(function (b) {
+      svg += '<line x1="' + X(b).toFixed(1) + '" x2="' + X(b).toFixed(1) + '" y1="' + padT + '" y2="' + (h - padB) + '" stroke="#d4af37" stroke-dasharray="3 4" />';
+      svg += '<text x="' + X(b).toFixed(1) + '" y="' + (h - 10) + '" fill="#d4af37" font-size="11" text-anchor="middle">' + b.toFixed(2) + '</text>';
+    });
+    svg += '<line x1="' + X(cfg.spot).toFixed(1) + '" x2="' + X(cfg.spot).toFixed(1) + '" y1="' + padT + '" y2="' + (h - padB) + '" stroke="#93c5fd" stroke-width="1.6" />';
+    svg += '<text x="' + X(cfg.spot).toFixed(1) + '" y="14" fill="#93c5fd" font-size="11" text-anchor="middle">spot ' + cfg.spot.toFixed(2) + '</text>';
+    svg += '<text x="8" y="' + (Y(0) - 4).toFixed(1) + '" fill="#b7b3c9" font-size="11">0</text>';
+    svg += '</svg>';
+    svg += '<label class="note">Underlying at expiration <input type="range" min="' + lo.toFixed(2) + '" max="' + hi.toFixed(2) + '" step="0.01" value="' + cfg.spot.toFixed(2) + '"> <span class=" readout"></span></label>';
+    el.innerHTML = svg;
+    var input = el.querySelector("input");
+    var out = el.querySelector(".readout");
+    function show() {
+      var s = parseFloat(input.value);
+      var p = pnl(s);
+      out.textContent = cfg.name + " at $" + s.toFixed(2) + " → expiration P&L " + (p >= 0 ? "+" : "−") + "$" + Math.abs(p).toFixed(0);
+    }
+    input.addEventListener("input", show);
+    show();
+  }
+  payoff(document.getElementById("pay-slv"), { name: "SLV", strike: 37.5, debit: 1.28, beLo: 36.22, beHi: 38.78, spot: 37.72 });
+  payoff(document.getElementById("pay-ibit"), { name: "IBIT", strike: 27.5, debit: 1.17, beLo: 26.33, beHi: 28.67, spot: 27.52 });
+
+  function sortTable(table, key, numeric) {
+    var tb = table.tBodies[0];
+    var rows = Array.prototype.slice.call(tb.rows);
+    var dir = table.getAttribute("data-dir") === "asc" ? "desc" : "asc";
+    table.setAttribute("data-dir", dir);
+    rows.sort(function (a, b) {
+      var av = a.getAttribute("data-" + key) || "";
+      var bv = b.getAttribute("data-" + key) || "";
+      if (numeric) { return dir === "asc" ? parseFloat(av) - parseFloat(bv) : parseFloat(bv) - parseFloat(av); }
+      return dir === "asc" ? String(av).localeCompare(String(bv)) : String(bv).localeCompare(String(av));
+    });
+    rows.forEach(function (r) { tb.appendChild(r); });
+  }
+  var cand = document.getElementById("cand-table");
+  cand.querySelectorAll("th[data-k]").forEach(function (th) {
+    th.addEventListener("click", function () {
+      var k = th.getAttribute("data-k");
+      sortTable(cand, k, ["rank","entry","debit","tp","sl","live","theta","iv","spot"].indexOf(k) >= 0);
+    });
+  });
+  function filterCand() {
+    var q = document.getElementById("cand-q").value.trim().toLowerCase();
+    var tr = document.getElementById("cand-trend").value;
+    Array.prototype.forEach.call(cand.tBodies[0].rows, function (r) {
+      var blob = (r.getAttribute("data-text") || "") + " " + (r.getAttribute("data-ticker") || "").toLowerCase();
+      var okQ = !q || blob.indexOf(q) >= 0;
+      var okT = tr === "all" || r.getAttribute("data-trend") === tr;
+      r.style.display = okQ && okT ? "" : "none";
+    });
+  }
+  document.getElementById("cand-q").addEventListener("input", filterCand);
+  document.getElementById("cand-trend").addEventListener("change", filterCand);
+
+  var fv = document.getElementById("fv-table");
+  var bucket = "all";
+  function filterFv() {
+    var q = document.getElementById("fv-q").value.trim().toLowerCase();
+    Array.prototype.forEach.call(fv.tBodies[0].rows, function (r) {
+      var okB = bucket === "all" || r.getAttribute("data-bucket") === bucket;
+      var okQ = !q || (r.getAttribute("data-ticker") || "").toLowerCase().indexOf(q) >= 0;
+      r.style.display = okB && okQ ? "" : "none";
+    });
+  }
+  document.querySelectorAll("#finviz button[data-filter]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      bucket = b.getAttribute("data-filter");
+      document.querySelectorAll("#finviz button[data-filter]").forEach(function (x) { x.classList.remove("active"); });
+      b.classList.add("active");
+      filterFv();
+    });
+  });
+  document.getElementById("fv-q").addEventListener("input", filterFv);
+})();
+<\/script>
+</body>
+</html>
